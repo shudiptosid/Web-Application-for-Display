@@ -196,24 +196,24 @@ app.use((err, req, res, next) => {
 async function startServer() {
   try {
     // Connect to MQTT broker (non-blocking)
-    await mqttClient.connect();
+    // await mqttClient.connect();
 
     // Start Express server
     app.listen(config.server.port, () => {
-      console.log("\n🚀 ========================================");
+      console.log("\n========================================");
       console.log(`📡 ESP32 Classroom Display Controller`);
       console.log(
         `🌐 Server running on http://localhost:${config.server.port}`
       );
-      console.log(`📊 MQTT Broker: ${config.mqtt.broker}`);
+      // console.log(`📊 MQTT Broker: ${config.mqtt.broker}`);
       console.log(
         `🔐 Login: ${config.auth.username} / ${config.auth.password}`
       );
-      console.log("🚀 ========================================\n");
-      console.log("💡 To install MQTT broker (Mosquitto):");
-      console.log("   Windows: https://mosquitto.org/download/");
-      console.log("   Linux: sudo apt-get install mosquitto");
-      console.log("🚀 ========================================\n");
+      console.log("========================================\n");
+      // console.log("💡 To install MQTT broker (Mosquitto):");
+      // console.log("   Windows: https://mosquitto.org/download/");
+      // console.log("   Linux: sudo apt-get install mosquitto");
+      // console.log("🚀 ========================================\n");
     });
   } catch (error) {
     console.error("⚠️  Warning during startup:", error.message);
@@ -221,21 +221,21 @@ async function startServer() {
 
     // Start Express server even if MQTT fails
     app.listen(config.server.port, () => {
-      console.log("\n🚀 ========================================");
+      console.log("\n========================================");
       console.log(`📡 ESP32 Classroom Display Controller`);
       console.log(
         `🌐 Server running on http://localhost:${config.server.port}`
       );
-      console.log(`⚠️  MQTT Broker: NOT CONNECTED`);
+      // console.log(`⚠️  MQTT Broker: NOT CONNECTED`);
       console.log(
         `🔐 Login: ${config.auth.username} / ${config.auth.password}`
       );
-      console.log("🚀 ========================================\n");
-      console.log("⚠️  MQTT broker is not running!");
-      console.log("💡 To install MQTT broker (Mosquitto):");
-      console.log("   Windows: https://mosquitto.org/download/");
-      console.log("   Linux: sudo apt-get install mosquitto");
-      console.log("🚀 ========================================\n");
+      console.log("========================================\n");
+      // console.log("⚠️  MQTT broker is not running!");
+      // console.log("💡 To install MQTT broker (Mosquitto):");
+      // console.log("   Windows: https://mosquitto.org/download/");
+      // console.log("   Linux: sudo apt-get install mosquitto");
+      // console.log("🚀 ========================================\n");
     });
   }
 }
